@@ -26,11 +26,11 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Push to Dockerhub
         run: |
-          docker push thedevopsdude/complete-devops-project:${{ env.SHORT_SHA }}
+          docker push sachinn18/complete-devops-project:${{ env.SHORT_SHA }}
       - name: Congure Git Author
         run: |
-          git config --local user.email "hello@thedevopsdude.com"
-          git config --local user.name "thedevopsdude01"
+          git config --local user.email "hello@sachinn18.com"
+          git config --local user.name "sachinn18"
       - name: Update Helm Chart with new image tag
         run: |
           sed -i "s/tag:.*/tag: ${{ env.SHORT_SHA }}/" ./complete-devops-project-time-printer/values.yaml
